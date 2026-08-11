@@ -1,6 +1,6 @@
 package com.example.helloWorld;
 
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.*;
@@ -19,6 +19,11 @@ public class TodoService {
 
     public Task getById(Long id) {
         return todoRepository.findById(id).orElseThrow( ()-> new RuntimeException("id not found") );
+    }
+
+    public Page<Task> getByPage(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return todoRepository.findAll(pageable);
     }
 
     public Task add(Task task) {

@@ -5,7 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.*;
-import com.example.helloWorld.model.Task;
+import com.example.helloWorld.model.*;
+import org.springframework.data.domain.*;
 
 @RestController
 @RequestMapping("/users/todo")
@@ -17,6 +18,11 @@ public class TodoController {
     @GetMapping
     public ResponseEntity<List<Task>> getTodoList() {
         return new ResponseEntity<>(todoService.get(), HttpStatus.OK);
+    }
+
+    @GetMapping("pages")
+    public ResponseEntity<Page<Task>> getTodoListByPage(@RequestParam(defaultValue = "10") int page, @RequestParam(defaultValue = "10") int size) {
+        return new ResponseEntity<>(todoService.getByPage(page,size), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
