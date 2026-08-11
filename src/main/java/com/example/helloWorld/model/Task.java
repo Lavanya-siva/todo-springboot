@@ -3,8 +3,6 @@ package com.example.helloWorld.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Getter
-@Setter
 @Entity
 @Data
 public class Task {
