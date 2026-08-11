@@ -1,8 +1,10 @@
 package com.example.helloWorld;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import java.util.ArrayList;
+import java.util.*;
 import com.example.helloWorld.model.Task;
 
 @RestController
@@ -13,27 +15,56 @@ public class TodoController {
     private TodoService todoService;
 
     @GetMapping
-    public ArrayList<String> getTodoList() {
-        return todoService.get();
+    public ResponseEntity<List<Task>> getTodoList() {
+        return new ResponseEntity<>(todoService.get(), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public String getByIdTodo(@PathVariable int id) {
-        return todoService.getById(id);
+    public ResponseEntity<Task> getByIdTodo(@PathVariable Long id) {
+        try{
+            Task task = todoService.getById(id);
+            return new ResponseEntity<>(task, HttpStatus.OK);
+        } catch(Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
     @PostMapping("/add")
-    public ArrayList<String> addToDo(@RequestBody Task task) {
-        return todoService.add(task.getTask());
+    public ResponseEntity<Task> addToDo(@RequestBody Task task) {
+        return new ResponseEntity<>(todoService.add(task), HttpStatus.CREATED);
+    }
+    @PutMapping("/update")
+    public ResponseEntity<Task> updateToDo(@RequestBody Task task) {
+        return new ResponseEntity<>(todoService.update(task), HttpStatus.OK);
     }
 
     @PutMapping("/update/{id}")
-    public ArrayList<String> updateToDo(@PathVariable int id, @RequestBody Task task) {
-        return todoService.update(id, task.getTask());
+    public ResponseEntity<Task> updateByIdToDo(@PathVariable Long id, @RequestBody Task task) {
+        try{
+            Task updateTask = todoService.updateById(id,task);
+            return new ResponseEntity<>(updateTask, HttpStatus.OK);
+        } catch(Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PatchMapping("/update/{id}")
+    public ResponseEntity<Task> partialUpdateByIdToDo(@PathVariable Long id, @RequestBody Task task) {
+        try{
+            Task updateTask = todoService.partialUpdateById(id,task);
+            return new ResponseEntity<>(updateTask, HttpStatus.OK);
+        } catch(Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
     @DeleteMapping("/delete/{id}")
-    public ArrayList<String> deleteToDo(@PathVariable int id) {
-        return todoService.remove(id);
+    public ResponseEntity<Void> deleteToDo(@PathVariable Long id) {
+        try{
+            todoService.remove(id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch(Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 }

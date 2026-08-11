@@ -1,8 +1,11 @@
 package com.example.helloWorld;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.*;
+import com.example.helloWorld.model.*;
+
 
 @Service
 public class TodoService {
@@ -10,23 +13,44 @@ public class TodoService {
     @Autowired
     private TodoRepository todoRepository;
 
-    public ArrayList<String> get() {
-        return todoRepository.getTodo();
+    public List<Task> get() {
+        return todoRepository.findAll();
     }
 
-    public String getById(int id) {
-        return todoRepository.getByIdTodo(id);
+    public Task getById(Long id) {
+        return todoRepository.findById(id).orElseThrow( ()-> new RuntimeException("id not found") );
     }
 
-    public ArrayList<String> add(String value) {
-        return todoRepository.addTodo(value);
+    public Task add(Task task) {
+        return todoRepository.save(task);
     }
 
-    public ArrayList<String> remove(int id) {
-        return todoRepository.deleteTodo(id);
+    public Task update(Task task) {
+        return todoRepository.save(task);
     }
 
-    public ArrayList<String> update(int index, String value) {
-        return todoRepository.updateTodo(value, index);
+    public void remove(Long id) {
+        Task deleteTask = getById(id);
+        todoRepository.delete(deleteTask);
+    }
+    public Task updateById(Long id, Task task) {
+        Task updateTask = getById(id);
+        updateTask.setTitle(task.getTitle());
+        updateTask.setDescription(task.getDescription());
+        updateTask.setIsComplete(task.getIsComplete());
+        return todoRepository.save(updateTask);
+    }
+    public Task partialUpdateById(Long id, Task task) {
+        Task updateTask = getById(id);
+        if (task.getTitle() != null) {
+            updateTask.setTitle(task.getTitle());
+        }
+        if (task.getDescription() != null) {
+            updateTask.setDescription(task.getDescription());
+        }
+        if (task.getIsComplete() != null) {
+            updateTask.setIsComplete(task.getIsComplete());
+        }
+        return todoRepository.save(updateTask);
     }
 }
