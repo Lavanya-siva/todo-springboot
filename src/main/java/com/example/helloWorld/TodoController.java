@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.util.*;
 import com.example.helloWorld.model.*;
 import org.springframework.data.domain.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/users/todo")
@@ -36,7 +37,7 @@ public class TodoController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Task> addToDo(@RequestBody Task task) {
+    public ResponseEntity<Task> addToDo( @Valid @RequestBody Task task) {
         return new ResponseEntity<>(todoService.add(task), HttpStatus.CREATED);
     }
     @PutMapping("/update")
