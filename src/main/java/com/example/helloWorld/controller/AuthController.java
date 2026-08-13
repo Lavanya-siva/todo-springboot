@@ -1,9 +1,8 @@
 package com.example.helloWorld.controller;
 
-import com.example.helloWorld.JwtUtil;
+import com.example.helloWorld.jwt.JwtUtil;
 import com.example.helloWorld.repository.UserRepository;
 import com.example.helloWorld.service.UserService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
