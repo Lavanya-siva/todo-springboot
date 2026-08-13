@@ -1,4 +1,4 @@
-package com.example.helloWorld;
+package com.example.helloWorld.jwt;
 
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;

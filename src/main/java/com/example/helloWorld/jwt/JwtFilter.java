@@ -1,4 +1,4 @@
-package com.example.helloWorld;
+package com.example.helloWorld.jwt;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
