@@ -1,5 +1,6 @@
-package com.example.helloWorld;
+package com.example.helloWorld.service;
 
+import com.example.helloWorld.repository.TodoRepository;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
