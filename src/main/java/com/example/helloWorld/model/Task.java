@@ -2,6 +2,7 @@ package com.example.helloWorld.model;
 import jakarta.validation.constraints.*;
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Entity
 @Data
@@ -15,4 +16,5 @@ public class Task {
     String description;
     @NotNull(message = "Completion status must be specified")
     Boolean isComplete;
+    private LocalDate dueDate;
 }
